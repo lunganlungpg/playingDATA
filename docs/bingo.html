@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Researcher-Degrees-of-Freedom Bingo — How to Torture Data Until It Confesses</title>
+  <style>
+    :root {
+      --bg: #1B1B22;
+      --surface: #23232D;
+      --card: #2B2B38;
+      --border: #3B3B4B;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --sin: #D55E00;
+      --redemption: #009E73;
+      --null: #56B4E9;
+      --spotlight: #F0E442;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #FAF6EE;
+        --surface: #FFFFFF;
+        --card: #FDF9EE;
+        --border: #CBD5E1;
+        --text: #1B1B22;
+        --muted: #334155;
+        --null: #0072B2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 3rem; position: relative; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0; font-family: ui-monospace, monospace; font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--sin); border-color: var(--sin); color: #FFFFFF; }
+    .btn:focus-visible, .sq:focus-visible { outline: 3px solid var(--spotlight); outline-offset: 2px; }
+
+    .banner-msg {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      margin-bottom: 1rem;
+      font-weight: 700;
+      min-height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .banner-msg.bingo { border-color: var(--sin); background: rgba(213, 94, 0, 0.16); color: var(--spotlight); }
+    @media (prefers-color-scheme: light) {
+      .banner-msg.bingo { color: #9A3412; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    @media (max-width: 640px) {
+      .grid { gap: 0.35rem; }
+    }
+    .sq {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.5rem;
+      min-height: 104px;
+      color: var(--text);
+      font-size: clamp(0.72rem, 1.5vw, 0.88rem);
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sq.free { border-style: dashed; border-color: var(--redemption); }
+    .sq.marked::after {
+      content: "CONFESSED";
+      position: absolute;
+      inset: auto;
+      padding: 0.15rem 0.45rem;
+      border: 3px solid var(--sin);
+      border-radius: 6px;
+      color: var(--sin);
+      background: rgba(27, 27, 34, 0.82);
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+    @media (prefers-color-scheme: light) {
+      .sq.marked::after { background: rgba(255, 255, 255, 0.88); }
+    }
+
+    .inspector {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--redemption);
+    }
+    .inspector h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .inspector a { color: var(--null); font-weight: 700; }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @media print {
+      body { background: #FFFFFF; color: #000000; }
+      .controls, .inspector, #confetti { display: none !important; }
+      .sq { border: 1.5px solid #000000; background: #FFFFFF; color: #000000; min-height: 92px; }
+      .sq.marked::after { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Researcher-Degrees-of-Freedom Bingo</h1>
+        <p style="margin:0.2rem 0 0; color:var(--muted);">Spot 5 questionable practices in a row, column, or diagonal—and see the fix for each square.</p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="index.html">&larr; Mini-Labs</a>
+        <button type="button" class="btn btn-primary" id="btn-new">New card</button>
+        <button type="button" class="btn" id="btn-print">Print card</button>
+      </div>
+    </header>
+
+    <div class="banner-msg" id="bingo-status" role="status" aria-live="assertive">
+      <span>Click or press Enter on any square to stamp it. Hover or select a square for its fix.</span>
+      <span id="seed-badge" style="font-family:monospace; font-size:0.85rem;"></span>
+    </div>
+
+    <main>
+      <div class="grid" id="bingo-grid" role="grid" aria-label="5 by 5 Researcher Degrees of Freedom Bingo Card"></div>
+      <aside class="inspector" aria-live="polite" id="inspector">
+        <h2>Selected Practice &amp; Statistical Fix</h2>
+        <p id="fix-detail">Select or focus any square above to see why it biases inference and which module fixes it.</p>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    const slug = "lunganlungpg/playingDATA";
+    const modules = {
+      "00": { name: "Case 00: The Misunderstood p", path: "00_the_misunderstood_p/00_the_misunderstood_p.ipynb" },
+      "01": { name: "Case 01: The p-Hacking Buffet", path: "01_the_p_hacking_buffet/01_the_p_hacking_buffet.ipynb" },
+      "02": { name: "Case 02: HARKing the Noise", path: "02_harking_the_noise/02_harking_the_noise.ipynb" },
+      "03": { name: "Case 03: The Inconvenient Outlier", path: "03_the_inconvenient_outlier/03_the_inconvenient_outlier.ipynb" },
+      "04": { name: "Case 04: The 0.05 Cliff", path: "04_the_005_cliff/04_the_005_cliff.ipynb" }
+    };
+
+    const practices = [
+      { text: "Added a covariate 'for precision' after peeking", fix: "Pre-specify covariates before looking; otherwise report both adjusted and unadjusted models.", mod: "03" },
+      { text: "Switched to a one-tailed test once sign looked right", fix: "Keep two-sided alpha unless direction was locked before seeing any data.", mod: "04" },
+      { text: "Reported only the subgroup that cleared 0.05", fix: "Adjust across every subgroup tested via Benjamini-Hochberg or test interaction formally.", mod: "01" },
+      { text: "Stopped collecting participants right after p dipped", fix: "Lock sample size via a priori design power or use sequential boundaries.", mod: "04" },
+      { text: "Called p = 0.06 'a marginal trend toward significance'", fix: "Report the exact p-value and effect-size CI instead of thesaurus spin.", mod: "04" },
+      { text: "Log-transformed the outcome until it worked", fix: "Lock variable transformations in a pre-registration or check a specification curve.", mod: "03" },
+      { text: "Dropped the third experimental arm as 'uninformative'", fix: "Report every arm and adjust pairwise contrasts across the full design.", mod: "01" },
+      { text: "Excluded 'inattentive' subjects after checking slopes", fix: "Apply symmetric, pre-defined exclusion rules blinded to condition or slope.", mod: "03" },
+      { text: "Moved 19 non-significant outcomes to the supplement", fix: "Declare one primary outcome upfront and apply FDR/FWER across secondary measures.", mod: "01" },
+      { text: "Rewrote the intro to claim the top correlation was predicted", fix: "Use Westfall-Young max-T permutation or confirm on held-out split data.", mod: "02" },
+      { text: "Translated p = 0.03 into '97% probability I am right'", fix: "Remember p conditions on the null; check false-positive risk under realistic priors.", mod: "00" },
+      { text: "Declared twin lab 'failed to replicate' at p = 0.051", fix: "Test Lab A minus Lab B directly and pool estimates via meta-analysis.", mod: "04" },
+      { text: "Computed post-hoc observed power to excuse p = 0.12", fix: "Compute design power from the smallest effect of interest before data collection.", mod: "04" },
+      { text: "Ran single-pair permutation after mining 400 correlations", fix: "Repeat the entire variable search inside every permutation (max-T).", mod: "02" },
+      { text: "Median-split a continuous predictor after regression stalled", fix: "Keep predictors continuous and avoid post-hoc binning choices.", mod: "03" },
+      { text: "Switched from Welch to Student t-test for 0.002 smaller p", fix: "Choose variance assumptions a priori and verify robustness across estimators.", mod: "04" },
+      { text: "Winsorized only the negative tail of residuals", fix: "Use symmetric winsorizing on both tails or full-sample Huber / Theil-Sen.", mod: "03" },
+      { text: "Tested 12 composite indices and named the survivor 'global'", fix: "Pre-register composite scoring rules or adjust across every candidate index.", mod: "01" },
+      { text: "Reported correlation table without adjusting for 435 pairs", fix: "Separate exploratory heatmaps from held-out confirmatory tests.", mod: "02" },
+      { text: "Used a normal-approx CI that disagreed with p = 0.049", fix: "Use exact Student-t or noncentral-t confidence intervals.", mod: "04" },
+      { text: "Concluded 'no effect exists' from p = 0.28 in 12 subjects", fix: "Never equate p > 0.05 with zero truth; inspect CI width and equivalence bounds.", mod: "00" },
+      { text: "Combined two waves only because wave 1 hit p = 0.058", fix: "Avoid optional stopping and report cumulative alpha spending honestly.", mod: "04" },
+      { text: "Swapped parametric for rank test purely because p was lower", fix: "Report both specifications side-by-side instead of picking the smaller p.", mod: "03" },
+      { text: "Treated every exploratory survey pair as an independent test", fix: "Account for family-wise search space before claiming confirmation.", mod: "02" }
+    ];
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function readSeedFromHash() {
+      const m = window.location.hash.match(/seed=(\d+)/);
+      return m ? Number(m[1]) : 2026;
+    }
+
+    function shuffleWithSeed(arr, seed) {
+      const out = arr.slice();
+      const rng = mulberry32(seed);
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    const gridEl = document.getElementById("bingo-grid");
+    const statusEl = document.getElementById("bingo-status");
+    const detailEl = document.getElementById("fix-detail");
+    const seedBadge = document.getElementById("seed-badge");
+    let state = new Array(25).fill(false);
+    let currentBoard = [];
+    let celebrated = false;
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#D55E00", "#009E73", "#56B4E9", "#F0E442", "#E69F00"];
+      const rng = mulberry32(readSeedFromHash() + 99);
+      const parts = Array.from({ length: 75 }, () => ({
+        x: rng() * canvas.width,
+        y: -20 - rng() * 140,
+        vx: (rng() - 0.5) * 4,
+        vy: 3 + rng() * 4,
+        r: 4 + rng() * 5,
+        c: colors[Math.floor(rng() * colors.length)]
+      }));
+      let ticks = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach((p) => {
+          p.x += p.vx; p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+        });
+        ticks += 1;
+        if (ticks < 85) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function checkBingo() {
+      const lines = [];
+      for (let r = 0; r < 5; r++) lines.push([0,1,2,3,4].map((c) => r * 5 + c));
+      for (let c = 0; c < 5; c++) lines.push([0,1,2,3,4].map((r) => r * 5 + c));
+      lines.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+      const won = lines.some((line) => line.every((idx) => state[idx]));
+      if (won) {
+        statusEl.classList.add("bingo");
+        statusEl.firstElementChild.textContent = "BINGO! Your paper is now a candidate for… a Registered Report.";
+        if (!celebrated) { celebrated = true; launchConfetti(); }
+      } else {
+        statusEl.classList.remove("bingo");
+        statusEl.firstElementChild.textContent = "Click or press Enter on any square to stamp it. Hover or select a square for its fix.";
+        celebrated = false;
+      }
+    }
+
+    function inspectSquare(item) {
+      const mod = modules[item.mod];
+      const url = `https://github.com/${slug}/blob/main/${mod.path}`;
+      detailEl.innerHTML = `<strong>Practice:</strong> ${item.text}<br><strong>Fix:</strong> ${item.fix}<br><a href="${url}">Open ${mod.name} &rarr;</a>`;
+    }
+
+    function buildCard(seed) {
+      window.location.hash = "seed=" + seed;
+      seedBadge.textContent = `Card seed #${seed}`;
+      const shuffled = shuffleWithSeed(practices, seed);
+      currentBoard = [
+        ...shuffled.slice(0, 12),
+        { text: "FREE: Had coffee at 2:00 AM", fix: "Step away from the laptop, sleep, and write an analysis plan tomorrow morning.", mod: "00", free: true },
+        ...shuffled.slice(12, 24)
+      ];
+      state = currentBoard.map((_, idx) => idx === 12);
+      celebrated = false;
+      gridEl.innerHTML = "";
+
+      currentBoard.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sq" + (item.free ? " free" : "") + (state[idx] ? " marked" : "");
+        btn.setAttribute("role", "gridcell");
+        btn.setAttribute("aria-pressed", state[idx] ? "true" : "false");
+        btn.title = item.fix;
+        btn.textContent = item.text;
+        btn.addEventListener("mouseenter", () => inspectSquare(item));
+        btn.addEventListener("focus", () => inspectSquare(item));
+        btn.addEventListener("click", () => {
+          state[idx] = !state[idx];
+          btn.classList.toggle("marked", state[idx]);
+          btn.setAttribute("aria-pressed", state[idx] ? "true" : "false");
+          inspectSquare(item);
+          checkBingo();
+        });
+        gridEl.appendChild(btn);
+      });
+      checkBingo();
+    }
+
+    document.getElementById("btn-new").addEventListener("click", () => {
+      const nextSeed = ((readSeedFromHash() * 1664525 + 1013904223) >>> 0) % 90000 + 1000;
+      buildCard(nextSeed);
+    });
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+    buildCard(readSeedFromHash());
+  })();
+  </script>
+</body>
+</html>

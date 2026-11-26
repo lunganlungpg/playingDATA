@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "How to Torture Data Until It Confesses"
+message: "If you use these notebooks or simulations in your teaching or research, please cite this repository."
+type: software
+authors:
+  - name: "Lunganlung P. G."
+repository-code: "https://github.com/lunganlungpg/playingDATA"
+url: "https://lunganlungpg.github.io/playingDATA/"
+license: MIT
+year: 2026
+keywords:
+  - p-hacking
+  - HARKing
+  - statistics-education
+  - reproducibility
+  - multiverse-analysis

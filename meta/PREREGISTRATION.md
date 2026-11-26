@@ -636,3 +636,13 @@ After each phase, update the Task List, commit, and post a three-line status: wh
 - [ ] `meta/PREREGISTRATION.md` lists every deviation, with its reason.
 
 ## Deviations from pre-registration
+
+1. **Repository slug and metadata (`lunganlungpg/playingDATA`):** Configured `README.md`, notebooks, `docs/*.html`, `CITATION.cff`, and `LICENSE` directly for `https://github.com/lunganlungpg/playingDATA` (author `Lunganlung P. G.`) per user instruction, keeping `scripts/set_repo_slug.py` idempotent for forks. Kept the local folder name as `how-to-torture-data-until-it-confesses` so `.venv` paths remained valid.
+2. **Modular `src/figures.py`:** Separated the 18 static matplotlib figure functions from `src/style.py` into `src/figures.py` so notebooks stay thin (`<= 15` lines per analysis code cell) and `scripts/build_assets.py` shares the exact same figure builders.
+3. **`ruff.toml` notebook per-file ignores:** Added `E401` and `I001` alongside `E402` for `*.ipynb` so the verbatim §6.1 Colab setup snippet (`import subprocess, sys` followed by toolkit imports after `sys.path.insert`) passes `ruff check .` without altering the required setup block.
+4. **Windows `MAX_PATH` venv & isolated Jupyter runner:** Because the workspace path exceeded Windows' 260-character `MAX_PATH` limit on `jedi` type stubs (`LongPathsEnabled=0`), the project `.venv` used `--system-site-packages` locally, and clean-room fresh-venv QA was run in a shorter path (`scratch/fresh_venv`). `scripts/run_notebooks.py` binds `python3` to `sys.executable` inside an isolated temporary `JUPYTER_PATH` so `nbclient` never writes to restricted AppData directories and always uses the active interpreter.
+5. **Inline animation DPI (`src/animate.py`):** `show_in_notebook()` renders `to_jshtml()` previews at `64 dpi` so every notebook cell output stays under the `1 MB` cap while `save_gif()` still exports full `800x450` GIFs at `4-5 fps` (`6.0-8.0s`).
+6. **Noncentral-t numerical guard (`src/redemption.py`):** Added `_safe_nct_cdf` and outward `±2.0` bracketing around `t_obs` to handle a rare `NaN` emitted by Boost/SciPy `1.18.1` `nct.cdf` on extreme negative noncentrality probes.
+7. **Workspace skill location for `/verify-confessions`:** Created `.agents/skills/verify-confessions/SKILL.md` because Antigravity workspace skills replaced legacy `.agents/workflows/*.md`.
+8. **Browser verification & Phase 6 stretch status:** Chrome DevTools connection (`chrome_devtools` / `DevToolsActivePort`) was unavailable on the host because Chrome remote debugging was not enabled; HTTP serving, HTML structure, and inlined JSON payloads were verified via Python, and Phase 6 stretch items were deferred until live browser verification passes.
+
