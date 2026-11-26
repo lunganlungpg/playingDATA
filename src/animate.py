@@ -61,6 +61,9 @@ def show_in_notebook(anim: FuncAnimation) -> object:
     from IPython.display import HTML
 
     mpl.rcParams["animation.embed_limit"] = 50.0
+    # Render inline notebook preview at 64 dpi so each cell output stays well under 1 MB
+    # while save_gif() continues exporting full 800x450 assets.
+    anim._fig.set_dpi(64)
     html_str = anim.to_jshtml()
     plt.close(anim._fig)
     return HTML(html_str)
@@ -69,7 +72,7 @@ def show_in_notebook(anim: FuncAnimation) -> object:
 def animate_p_value_rain(
     n_studies: int = 200,
     seed: int = 0,
-    n_frames: int = 40,
+    n_frames: int = 28,
 ) -> FuncAnimation:
     """Build Case 00 animation: null p-values raining uniformly into 20 bins.
 
@@ -125,7 +128,7 @@ def animate_p_value_rain(
         title.set_text("Null p-values fall uniformly; 1 in 20 lands below 0.05")
         return (*bars, counter, title)
 
-    return FuncAnimation(fig, _update, frames=n_frames, interval=140, blit=False)
+    return FuncAnimation(fig, _update, frames=n_frames, interval=220, blit=False)
 
 
 def animate_slot_machine(res: BuffetResult) -> FuncAnimation:
@@ -160,7 +163,7 @@ def animate_slot_machine(res: BuffetResult) -> FuncAnimation:
     title = ax.set_title("Pulling the 20-outcome slot machine...")
     fig.tight_layout()
 
-    total_frames = m + 20
+    total_frames = m + 12
 
     def _update(frame: int) -> list[object]:
         for artist in list(ax.lines[1:]) + list(ax.collections) + list(ax.texts) + list(ax.patches):
@@ -175,11 +178,11 @@ def animate_slot_machine(res: BuffetResult) -> FuncAnimation:
             ax.plot([i, i], [0, val], color=col, linewidth=2.0)
             ax.plot(i, val, marker=marker, markersize=ms, color=col)
 
-        if m <= frame < m + 9:
+        if m <= frame < m + 6:
             best_i = int(np.argmin(pvals))
             title.set_text(f"Jackpot! {names[best_i]} hit {format_p(res.best_p)}!")
             stamp(ax, "SIGNIFICANT!!", kind="sin", xy=(0.74, 0.80))
-        elif frame >= m + 9:
+        elif frame >= m + 6:
             ax.plot(x, np.sort(pvals), linestyle=":", color=PALETTE["redemption"], linewidth=2.0)
             title.set_text(
                 f"Benjamini-Hochberg steps in: {format_p(res.best_p)} -> q = {q_best:.2f}"
@@ -189,7 +192,7 @@ def animate_slot_machine(res: BuffetResult) -> FuncAnimation:
             title.set_text(f"Testing outcome {shown}/{m}...")
         return []
 
-    return FuncAnimation(fig, _update, frames=total_frames, interval=160, blit=False)
+    return FuncAnimation(fig, _update, frames=total_frames, interval=200, blit=False)
 
 
 def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimation:
@@ -242,7 +245,7 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
     ax_bar.set_title("Holdout reality check")
     fig.tight_layout()
 
-    total_frames = len(scan_pairs) + 22
+    total_frames = len(scan_pairs) + 14
 
     def _update(frame: int) -> list[object]:
         for artist in list(ax_hm.collections[1:]) + list(ax_hm.texts):
@@ -264,7 +267,7 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
             )
             ax_bar.text(0.5, 0.5, "Scanning pairs...", transform=ax_bar.transAxes, ha="center")
             ax_bar.set_title("Wait for the winner...")
-        elif frame < len(scan_pairs) + 10:
+        elif frame < len(scan_pairs) + 7:
             ax_hm.scatter(
                 [j_win],
                 [i_win],
@@ -300,7 +303,7 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
             stamp(ax_bar, "PURE NOISE", kind="busted", xy=(0.68, 0.80))
         return []
 
-    return FuncAnimation(fig, _update, frames=total_frames, interval=160, blit=False)
+    return FuncAnimation(fig, _update, frames=total_frames, interval=240, blit=False)
 
 
 def animate_disappearing_act(df: pd.DataFrame, path: DeletionPath) -> FuncAnimation:
@@ -334,8 +337,8 @@ def animate_disappearing_act(df: pd.DataFrame, path: DeletionPath) -> FuncAnimat
     x_grid = np.linspace(x.min() - 0.3, x.max() + 0.3, 60)
     steps = path.steps
     n_steps = len(steps)
-    frames_per_step = 7
-    total_frames = n_steps * frames_per_step + 14
+    frames_per_step = 5
+    total_frames = n_steps * frames_per_step + 8
 
     fig, ax = plt.subplots(figsize=(8.0, 4.5), dpi=100)
     fig.tight_layout()
@@ -391,13 +394,13 @@ def animate_disappearing_act(df: pd.DataFrame, path: DeletionPath) -> FuncAnimat
             stamp(ax, "INADMISSIBLE", kind="busted", xy=(0.76, 0.82))
         return []
 
-    return FuncAnimation(fig, _update, frames=total_frames, interval=160, blit=False)
+    return FuncAnimation(fig, _update, frames=total_frames, interval=240, blit=False)
 
 
 def animate_dance_of_the_p_values(
     d: float = 0.4,
     n_per_group: int = 50,
-    n_show: int = 45,
+    n_show: int = 30,
     seed: int = 0,
 ) -> FuncAnimation:
     """Build Case 04 animation: CIs dance around d=0.4 while p jumps across 0.05.
@@ -471,4 +474,4 @@ def animate_dance_of_the_p_values(
         ax_p.set_title(f"p < 0.05: {sig_n}/{k} ({sig_n / k:.0%})")
         return []
 
-    return FuncAnimation(fig, _update, frames=n_show, interval=160, blit=False)
+    return FuncAnimation(fig, _update, frames=n_show, interval=220, blit=False)

@@ -183,14 +183,13 @@ def buffet(df: pd.DataFrame, alpha: float = ALPHA) -> BuffetResult:
             t_map[str(subgroup_val)] = float(res.statistic)
     else:
         outcome_cols = [c for c in df.columns if c not in {"participant_id", "group"}]
-        mask_trt = df["group"] == "gummies"
-        mask_ctrl = df["group"] == "placebo"
-        for col in outcome_cols:
-            gummies = df.loc[mask_trt, col].to_numpy()
-            placebo = df.loc[mask_ctrl, col].to_numpy()
-            res = stats.ttest_ind(gummies, placebo, equal_var=False)
-            p_map[col] = float(res.pvalue)
-            t_map[col] = float(res.statistic)
+        mask_trt = (df["group"] == "gummies").to_numpy()
+        mask_ctrl = (df["group"] == "placebo").to_numpy()
+        vals = df[outcome_cols].to_numpy(dtype=float)
+        res = stats.ttest_ind(vals[mask_trt], vals[mask_ctrl], axis=0, equal_var=False)
+        for col, t_val, p_val in zip(outcome_cols, res.statistic, res.pvalue, strict=True):
+            p_map[col] = float(p_val)
+            t_map[col] = float(t_val)
 
     p_series = pd.Series(p_map, dtype=float)
     t_series = pd.Series(t_map, dtype=float)

@@ -1,0 +1,14 @@
+{
+  "case_title": "HARKing the Noise",
+  "honest_display": "max-T p = 0.360; holdout p = 0.831",
+  "honest_verdict": "Collapses under search-aware test",
+  "module": "02",
+  "redemption_label": "Max-T perm & 50/50 holdout",
+  "seed": 0,
+  "seeds_tried": 1,
+  "sin_display": "r = 0.231, p = 0.001",
+  "sin_label": "Best of 435 pairs (HARKed)",
+  "sin_p": 0.001002,
+  "sin_success_display": "100.0%",
+  "sin_success_rate": 1.0
+}

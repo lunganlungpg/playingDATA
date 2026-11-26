@@ -1,0 +1,14 @@
+{
+  "case_title": "The 0.05 Cliff",
+  "honest_display": "Diff p = 0.990; pooled g = 0.395 (p = 0.006)",
+  "honest_verdict": "Consistent evidence across labs",
+  "module": "04",
+  "redemption_label": "Hedges' g, A-B test, fixed meta",
+  "seed": 162,
+  "seeds_tried": 408,
+  "sin_display": "Lab A p = 0.049 vs Lab B p = 0.051",
+  "sin_label": "Binary cliff (0.049 vs 0.051)",
+  "sin_p": 0.048513,
+  "sin_success_display": "50.8% (power)",
+  "sin_success_rate": 0.5082
+}

@@ -1,0 +1,14 @@
+{
+  "case_title": "The Inconvenient Outlier",
+  "honest_display": "Huber p = 0.267; 0/44 sig",
+  "honest_verdict": "Not in multiverse; null stands",
+  "module": "03",
+  "redemption_label": "Huber RLM + 44-spec multiverse",
+  "seed": 1,
+  "seeds_tried": 2,
+  "sin_display": "3 deletions: p = 0.032",
+  "sin_label": "Drop 3 points (one-sided)",
+  "sin_p": 0.03244,
+  "sin_success_display": "49.1%",
+  "sin_success_rate": 0.491
+}

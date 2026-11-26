@@ -1,0 +1,14 @@
+{
+  "case_title": "The p-Hacking Buffet",
+  "honest_display": "q = 0.603 (0 discoveries)",
+  "honest_verdict": "0 discoveries (pure noise)",
+  "module": "01",
+  "redemption_label": "Benjamini-Hochberg FDR",
+  "seed": 2,
+  "seeds_tried": 3,
+  "sin_display": "sudoku_speed: p = 0.030",
+  "sin_label": "Best of 20 outcomes",
+  "sin_p": 0.030133,
+  "sin_success_display": "65.3%",
+  "sin_success_rate": 0.653
+}

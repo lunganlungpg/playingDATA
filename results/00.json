@@ -1,0 +1,14 @@
+{
+  "case_title": "The Misunderstood p",
+  "honest_display": "FPR 47.4%; g = -0.59 [-1.09, -0.07]",
+  "honest_verdict": "High false-positive risk",
+  "module": "00",
+  "redemption_label": "Conditional p + FPR (10% prior, 50% power)",
+  "seed": 90,
+  "seeds_tried": 91,
+  "sin_display": "p = 0.025 (claimed 97% sure)",
+  "sin_label": "Single null study (misread 1 - p)",
+  "sin_p": 0.025038,
+  "sin_success_display": "5.4%",
+  "sin_success_rate": 0.054
+}

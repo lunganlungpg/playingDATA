@@ -33,7 +33,7 @@ def count_sentences(text: str) -> int:
     cleaned = re.sub(r"\s+", " ", text.strip())
     if not cleaned:
         return 0
-    boundaries = re.findall(r'(?<!\d)[.!?]+(?:["\'\)\]]*)(?=\s|$)', cleaned)
+    boundaries = re.findall(r'[.!?]+(?:["\'\)\]]*)(?=\s|$)', cleaned)
     return len(boundaries)
 
 
@@ -50,8 +50,7 @@ def _strip_heading_lines(source: str) -> str:
 @pytest.mark.parametrize(("mod_id", "rel_path", "allowed_p"), MODULE_NOTEBOOKS)
 def test_notebook_arc_and_honesty(mod_id: str, rel_path: str, allowed_p: set[str]) -> None:
     nb_path = REPO_ROOT / rel_path
-    if not nb_path.exists():
-        pytest.skip(f"{rel_path} not authored yet (built in Phase 2).")
+    assert nb_path.exists(), f"Missing module notebook: {rel_path}"
 
     nb = nbformat.read(nb_path, as_version=4)
     cells = nb.cells

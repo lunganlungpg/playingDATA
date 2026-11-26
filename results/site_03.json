@@ -1,0 +1,453 @@
+{
+  "hacked": {
+    "ci_high": 3.02178,
+    "ci_low": 0.1401,
+    "estimate": 1.58094,
+    "label": "Asymmetric deletion (3 dropped)",
+    "n_deleted": 3,
+    "n_used": 37,
+    "p_value": 0.03244
+  },
+  "multiverse": [
+    {
+      "ci_high": 1.62017,
+      "ci_low": -2.50197,
+      "estimate": -0.10268,
+      "estimator": "Theil-Sen",
+      "n_used": 37,
+      "p_value": 0.83424,
+      "rule": "Cook's D <= 4/n",
+      "significant": false
+    },
+    {
+      "ci_high": 1.78479,
+      "ci_low": -1.45743,
+      "estimate": 0.16368,
+      "estimator": "OLS",
+      "n_used": 37,
+      "p_value": 0.83878,
+      "rule": "Cook's D <= 4/n",
+      "significant": false
+    },
+    {
+      "ci_high": 1.90035,
+      "ci_low": -1.57299,
+      "estimate": 0.16368,
+      "estimator": "OLS (HC3)",
+      "n_used": 37,
+      "p_value": 0.85344,
+      "rule": "Cook's D <= 4/n",
+      "significant": false
+    },
+    {
+      "ci_high": 2.09263,
+      "ci_low": -1.72144,
+      "estimate": 0.18559,
+      "estimator": "Huber RLM",
+      "n_used": 37,
+      "p_value": 0.84873,
+      "rule": "Cook's D <= 4/n",
+      "significant": false
+    },
+    {
+      "ci_high": 2.05086,
+      "ci_low": -1.33633,
+      "estimate": 0.29639,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6081,
+      "rule": "5% winsorized (x & y)",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "No exclusions (all n)",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "|z_y| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "|z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "IQR 1.5x on y",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "MAD-z_y <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "|studentized resid| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.21598,
+      "estimate": 0.47024,
+      "estimator": "Theil-Sen",
+      "n_used": 40,
+      "p_value": 0.6082,
+      "rule": "|studentized resid| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.85767,
+      "ci_low": -1.13805,
+      "estimate": 0.49385,
+      "estimator": "Theil-Sen",
+      "n_used": 39,
+      "p_value": 0.55335,
+      "rule": "|z_y| <= 2.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.00456,
+      "ci_low": -0.90404,
+      "estimate": 0.55026,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.44843,
+      "rule": "5% winsorized (x & y)",
+      "significant": false
+    },
+    {
+      "ci_high": 2.13594,
+      "ci_low": -1.03542,
+      "estimate": 0.55026,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.49641,
+      "rule": "5% winsorized (x & y)",
+      "significant": false
+    },
+    {
+      "ci_high": 1.95827,
+      "ci_low": -0.85775,
+      "estimate": 0.55026,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.4437,
+      "rule": "5% winsorized (x & y)",
+      "significant": false
+    },
+    {
+      "ci_high": 2.18807,
+      "ci_low": -1.26537,
+      "estimate": 0.64201,
+      "estimator": "Theil-Sen",
+      "n_used": 39,
+      "p_value": 0.50584,
+      "rule": "|z_x| & |z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "No exclusions (all n)",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "No exclusions (all n)",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "|z_y| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "|z_y| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "|z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "|z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "IQR 1.5x on y",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "IQR 1.5x on y",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "MAD-z_y <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "MAD-z_y <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "|studentized resid| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "|studentized resid| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.96933,
+      "ci_low": -0.58328,
+      "estimate": 0.69303,
+      "estimator": "OLS",
+      "n_used": 40,
+      "p_value": 0.27858,
+      "rule": "|studentized resid| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.19242,
+      "ci_low": -0.80636,
+      "estimate": 0.69303,
+      "estimator": "OLS (HC3)",
+      "n_used": 40,
+      "p_value": 0.36498,
+      "rule": "|studentized resid| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "No exclusions (all n)",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "|z_y| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "|z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "IQR 1.5x on y",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "MAD-z_y <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "|studentized resid| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 1.94469,
+      "ci_low": -0.53905,
+      "estimate": 0.70282,
+      "estimator": "Huber RLM",
+      "n_used": 40,
+      "p_value": 0.26734,
+      "rule": "|studentized resid| <= 3.0",
+      "significant": false
+    },
+    {
+      "ci_high": 1.95942,
+      "ci_low": -0.47746,
+      "estimate": 0.74098,
+      "estimator": "OLS",
+      "n_used": 39,
+      "p_value": 0.22564,
+      "rule": "|z_y| <= 2.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.22022,
+      "ci_low": -0.73826,
+      "estimate": 0.74098,
+      "estimator": "OLS (HC3)",
+      "n_used": 39,
+      "p_value": 0.3262,
+      "rule": "|z_y| <= 2.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.01361,
+      "ci_low": -0.52421,
+      "estimate": 0.7447,
+      "estimator": "Huber RLM",
+      "n_used": 39,
+      "p_value": 0.25003,
+      "rule": "|z_y| <= 2.0",
+      "significant": false
+    },
+    {
+      "ci_high": 2.50474,
+      "ci_low": -0.37563,
+      "estimate": 1.06456,
+      "estimator": "OLS",
+      "n_used": 39,
+      "p_value": 0.14269,
+      "rule": "|z_x| & |z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 2.6186,
+      "ci_low": -0.48948,
+      "estimate": 1.06456,
+      "estimator": "OLS (HC3)",
+      "n_used": 39,
+      "p_value": 0.17939,
+      "rule": "|z_x| & |z_y| <= 2.5",
+      "significant": false
+    },
+    {
+      "ci_high": 2.87567,
+      "ci_low": -0.45794,
+      "estimate": 1.20886,
+      "estimator": "Huber RLM",
+      "n_used": 39,
+      "p_value": 0.15518,
+      "rule": "|z_x| & |z_y| <= 2.5",
+      "significant": false
+    }
+  ]
+}
