@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Case 03 — The Inconvenient Outlier</title>
+  <desc id="desc">Manila case file card for Case 03 showing an eraser rubbing out a scatter dot.</desc>
+  <rect x="8" y="34" width="384" height="218" rx="12" fill="#EBD39D" stroke="#1B1B22" stroke-width="3"/>
+  <path d="M 16 34 L 28 12 L 156 12 L 168 34 Z" fill="#EBD39D" stroke="#1B1B22" stroke-width="3"/>
+  <rect x="22" y="48" width="356" height="188" rx="6" fill="#FDF9EE" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="29" fill="#1B1B22" font-family="monospace" font-size="13" font-weight="bold">CASE #03</text>
+
+  <g transform="translate(302, 74) rotate(-12)">
+    <rect x="-56" y="-14" width="112" height="26" rx="4" fill="none" stroke="#D55E00" stroke-width="2.4"/>
+    <text x="0" y="4" text-anchor="middle" fill="#D55E00" font-family="monospace" font-size="12" font-weight="bold">CONFIDENTIAL</text>
+  </g>
+
+  <!-- Vector icon: eraser + dashed ghost dot -->
+  <g transform="translate(42, 68)">
+    <line x1="6" y1="54" x2="62" y2="20" stroke="#0072B2" stroke-width="2.6"/>
+    <circle cx="14" cy="48" r="4" fill="#0072B2"/>
+    <circle cx="32" cy="36" r="4" fill="#0072B2"/>
+    <circle cx="52" cy="24" r="4" fill="#0072B2"/>
+    <circle cx="52" cy="56" r="6" fill="none" stroke="#D55E00" stroke-width="2" stroke-dasharray="3 2"/>
+    <g transform="translate(48, 42) rotate(-25)">
+      <rect x="-12" y="-7" width="24" height="14" rx="3" fill="#E69F00" stroke="#1B1B22" stroke-width="1.8"/>
+      <rect x="0" y="-7" width="12" height="14" rx="2" fill="#D55E00" stroke="#1B1B22" stroke-width="1.8"/>
+    </g>
+  </g>
+
+  <text x="122" y="114" fill="#1B1B22" font-family="sans-serif" font-size="18" font-weight="bold">The Inconvenient Outlier</text>
+  <line x1="38" y1="146" x2="362" y2="146" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="40" y="172" fill="#D55E00" font-family="monospace" font-size="12" font-weight="bold">CHARGE:</text>
+  <text x="102" y="172" fill="#334155" font-family="sans-serif" font-size="13">Delete dissent until p drops &lt; 0.05</text>
+  <text x="40" y="200" fill="#007A59" font-family="monospace" font-size="12" font-weight="bold">SENTENCE:</text>
+  <text x="114" y="200" fill="#334155" font-family="sans-serif" font-size="13">Huber RLM + 44-spec multiverse</text>
+  <text x="40" y="224" fill="#64748B" font-family="monospace" font-size="11">JAZZ &amp; EXAMS · SYMMETRIC RULES</text>
+</svg>

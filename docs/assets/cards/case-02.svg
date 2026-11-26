@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Case 02 — HARKing the Noise</title>
+  <desc id="desc">Manila case file card for Case 02 showing a fishing hook over a correlation grid.</desc>
+  <rect x="8" y="34" width="384" height="218" rx="12" fill="#EBD39D" stroke="#1B1B22" stroke-width="3"/>
+  <path d="M 16 34 L 28 12 L 156 12 L 168 34 Z" fill="#EBD39D" stroke="#1B1B22" stroke-width="3"/>
+  <rect x="22" y="48" width="356" height="188" rx="6" fill="#FDF9EE" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="29" fill="#1B1B22" font-family="monospace" font-size="13" font-weight="bold">CASE #02</text>
+
+  <g transform="translate(302, 74) rotate(-12)">
+    <rect x="-56" y="-14" width="112" height="26" rx="4" fill="none" stroke="#D55E00" stroke-width="2.4"/>
+    <text x="0" y="4" text-anchor="middle" fill="#D55E00" font-family="monospace" font-size="12" font-weight="bold">CONFIDENTIAL</text>
+  </g>
+
+  <!-- Vector icon: heatmap + fishing hook -->
+  <g transform="translate(44, 68)">
+    <rect x="0" y="14" width="16" height="16" fill="#0072B2" opacity="0.4"/>
+    <rect x="18" y="14" width="16" height="16" fill="#56B4E9" opacity="0.7"/>
+    <rect x="36" y="14" width="16" height="16" fill="#D55E00"/>
+    <rect x="18" y="32" width="16" height="16" fill="#0072B2" opacity="0.6"/>
+    <rect x="36" y="32" width="16" height="16" fill="#56B4E9" opacity="0.5"/>
+    <rect x="36" y="50" width="16" height="16" fill="#0072B2" opacity="0.3"/>
+    <path d="M 44 0 L 44 22 C 44 29 54 29 54 21" fill="none" stroke="#1B1B22" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <text x="124" y="114" fill="#1B1B22" font-family="sans-serif" font-size="19" font-weight="bold">HARKing the Noise</text>
+  <line x1="38" y1="146" x2="362" y2="146" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="40" y="172" fill="#D55E00" font-family="monospace" font-size="12" font-weight="bold">CHARGE:</text>
+  <text x="102" y="172" fill="#334155" font-family="sans-serif" font-size="13">Mine 435 pairs, write intro last</text>
+  <text x="40" y="200" fill="#007A59" font-family="monospace" font-size="12" font-weight="bold">SENTENCE:</text>
+  <text x="114" y="200" fill="#334155" font-family="sans-serif" font-size="13">Max-T permutation + holdout split</text>
+  <text x="40" y="224" fill="#64748B" font-family="monospace" font-size="11">30-VAR SURVEY · WESTFALL-YOUNG</text>
+</svg>

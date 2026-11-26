@@ -47,17 +47,19 @@ def plot_null_p_histogram(n_studies: int = 10_000, seed: int = 0) -> Figure:
             color=PALETTE["sin"],
         )
         ax.text(
-            0.55,
-            n_studies / 20.0 * 1.08,
+            0.47,
+            n_studies / 20.0 * 1.12,
             f"Uniform expectation = {n_studies // 20} per bin",
-            fontsize=10,
+            ha="center",
+            fontsize=9.8,
+            bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFFFFF", "edgecolor": "#CBD5E1"},
         )
-        ax.set_ylim(0, max(counts) * 1.38)
+        ax.set_ylim(0, max(counts) * 1.44)
         ax.set_xlim(0, 1)
         ax.set_xlabel("p-value across 10,000 null studies")
         ax.set_ylabel("Number of studies")
         ax.set_title("Under the null, p-values are flat: 1 in 20 lands below 0.05")
-        stamp(ax, "PURE NOISE", kind="busted", xy=(0.80, 0.82))
+        stamp(ax, "PURE NOISE", kind="busted", xy=(0.81, 0.86))
         fig.tight_layout()
     return fig
 
@@ -103,17 +105,23 @@ def plot_false_positive_risk_icon_array(
         for spine in ax.spines.values():
             spine.set_visible(False)
         ax.grid(False)
-        ax.set_xlim(-1, cols + 14)
+        ax.set_xlim(-1, cols + 18.5)
         ax.set_ylim(-1.5, rows + 0.5)
-        ax.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", framealpha=0.95)
+        ax.legend(
+            loc="upper right",
+            bbox_to_anchor=(1.0, 1.0),
+            frameon=True,
+            facecolor="#FFFFFF",
+            framealpha=0.98,
+        )
         ax.text(
-            cols + 1.0,
-            rows * 0.44,
+            cols + 1.5,
+            rows * 0.34,
             (
                 f"Of {tp + fp} 'discoveries'\n(p < 0.05):\n\n"
                 f"{fp} are false!\n({fpr:.1%} false positive risk)"
             ),
-            fontsize=11,
+            fontsize=10.5,
             fontweight="bold",
             color=PALETTE["sin"],
             bbox={
@@ -139,7 +147,20 @@ def plot_buffet_lollipop(res: BuffetResult) -> Figure:
     with two_am_style():
         fig, ax = plt.subplots(figsize=(8.6, 5.0))
         ax.axhline(ALPHA, color=PALETTE["sin"], ls="--", lw=1.8)
-        ax.text(len(pvals) - 0.5, ALPHA + 0.025, "alpha = 0.05", ha="right", color=PALETTE["sin"])
+        ax.text(
+            len(pvals) - 0.3,
+            ALPHA + 0.04,
+            "alpha = 0.05",
+            ha="right",
+            color=PALETTE["sin"],
+            fontsize=9.5,
+            bbox={
+                "boxstyle": "round,pad=0.18",
+                "facecolor": "#FFFFFF",
+                "edgecolor": "none",
+                "alpha": 0.9,
+            },
+        )
 
         for i, (name, val) in enumerate(zip(names, pvals, strict=True)):
             is_sig = val < ALPHA
@@ -152,11 +173,17 @@ def plot_buffet_lollipop(res: BuffetResult) -> Figure:
                 ax.annotate(
                     f"{name}\n({format_p(val)})",
                     xy=(i, val),
-                    xytext=(max(1.5, i - 3.5), 0.34),
+                    xytext=(max(1.5, i - 4.0), 0.40),
                     arrowprops={"arrowstyle": "->", "color": PALETTE["sin"], "lw": 1.8},
-                    fontsize=10.5,
+                    fontsize=10.0,
                     fontweight="bold",
                     color=PALETTE["sin"],
+                    bbox={
+                        "boxstyle": "round,pad=0.22",
+                        "facecolor": "#FFFFFF",
+                        "edgecolor": PALETTE["sin"],
+                        "alpha": 0.92,
+                    },
                 )
 
         ax.set_xticks(x)
@@ -259,11 +286,16 @@ def plot_bh_staircase(mt: pd.DataFrame) -> Figure:
                 f"BH q = {ordered.loc[0, 'bh_q']:.3f} (above line)"
             ),
             xy=(1, ordered.loc[0, "raw_p"]),
-            xytext=(4.5, 0.25),
+            xytext=(2.2, 0.56),
             arrowprops={"arrowstyle": "->", "color": PALETTE["redemption"], "lw": 1.8},
             fontsize=10.5,
             fontweight="bold",
             color=PALETTE["redemption"],
+            bbox={
+                "boxstyle": "round,pad=0.25",
+                "facecolor": "#FFFFFF",
+                "edgecolor": PALETTE["redemption"],
+            },
         )
         ax.set_xlim(0.3, m + 0.7)
         ax.set_ylim(-0.02, 1.05)
@@ -312,9 +344,9 @@ def plot_correlation_heatmap(res: HarkResult) -> Figure:
         ax.annotate(
             f"Winner: {res.var_a} x {res.var_b}\nr = {res.best_r:.3f}, {format_p(res.best_p)}",
             xy=(j_idx + 0.5, i_idx + 0.5),
-            xytext=(3.0, len(cols) * 0.72),
+            xytext=(1.8, len(cols) * 0.62),
             arrowprops={"arrowstyle": "->", "color": PALETTE["sin"], "lw": 2.2},
-            fontsize=10,
+            fontsize=9.8,
             fontweight="bold",
             color=PALETTE["sin"],
             bbox={
@@ -328,7 +360,7 @@ def plot_correlation_heatmap(res: HarkResult) -> Figure:
         ax.set_yticks(np.arange(0, len(cols), 3) + 0.5)
         ax.set_yticklabels([f"V{k + 1}" for k in range(0, len(cols), 3)], rotation=0, fontsize=8.5)
         ax.set_title(f"435 pairwise tests on pure noise: {res.n_significant} look 'significant'")
-        stamp(ax, "PURE NOISE", kind="busted", xy=(0.24, 0.22))
+        stamp(ax, "PURE NOISE", kind="busted", xy=(0.22, 0.16))
         fig.tight_layout()
     return fig
 
@@ -443,11 +475,16 @@ def plot_winners_curse(hold: HoldoutResult) -> Figure:
         ax.annotate(
             f"{va} x {vb}\nExplore r={hold.explore_r:.2f} -> Confirm r={hold.confirm_r:.2f}",
             xy=(hold.explore_r, hold.confirm_r),
-            xytext=(0.02, 0.27),
+            xytext=(-0.37, 0.29),
             arrowprops={"arrowstyle": "->", "color": PALETTE["sin"], "lw": 1.8},
-            fontsize=10,
+            fontsize=9.5,
             fontweight="bold",
             color=PALETTE["sin"],
+            bbox={
+                "boxstyle": "round,pad=0.28",
+                "facecolor": "#FFFFFF",
+                "edgecolor": PALETTE["sin"],
+            },
         )
         ax.set_xlim(-0.4, 0.4)
         ax.set_ylim(-0.4, 0.4)
@@ -482,15 +519,23 @@ def plot_ghost_points(df: pd.DataFrame, path: DeletionPath) -> Figure:
             s=120,
             label="Deleted ('ghost') points",
         )
-        del_rows = path.steps[path.steps["step"] > 0]
-        for _, row in del_rows.iterrows():
+        del_rows = path.steps[path.steps["step"] > 0].reset_index(drop=True)
+        offsets = [(0.28, -2.5), (-2.3, 1.5), (-2.4, -2.8)]
+        for k_del, (_, row) in enumerate(del_rows.iterrows()):
+            dx, dy = offsets[k_del % len(offsets)]
             ax.annotate(
                 f"REDACTED #{int(row['removed_id'])}",
                 xy=(float(row["removed_x"]), float(row["removed_y"])),
-                xytext=(float(row["removed_x"]) + 0.25, float(row["removed_y"]) - 2.8),
+                xytext=(float(row["removed_x"]) + dx, float(row["removed_y"]) + dy),
                 color=PALETTE["sin"],
                 fontsize=8.5,
                 fontweight="bold",
+                bbox={
+                    "boxstyle": "round,pad=0.15",
+                    "facecolor": "#FFFFFF",
+                    "edgecolor": "none",
+                    "alpha": 0.85,
+                },
             )
         ax.plot(
             x_grid,
@@ -511,7 +556,7 @@ def plot_ghost_points(df: pd.DataFrame, path: DeletionPath) -> Figure:
         ax.set_ylabel("Exam score")
         ax.set_title("Asymmetric outlier deletions buy significance by burying dissent")
         ax.legend(loc="upper left", frameon=True)
-        stamp(ax, "INADMISSIBLE", kind="busted", xy=(0.78, 0.20))
+        stamp(ax, "INADMISSIBLE", kind="busted", xy=(0.74, 0.88))
         fig.tight_layout()
     return fig
 
@@ -588,13 +633,14 @@ def plot_specification_curve(
         ax_top.annotate(
             f"Not in the multiverse:\nno symmetric rule produces this\n({format_p(hacked_p)})",
             xy=(hack_x, hacked_slope),
-            xytext=(len(mv) - 18.0, max(mv["ci_high"].max(), hacked_ci[1]) * 0.72),
+            xytext=(len(mv) - 21.0, 2.75),
             arrowprops={"arrowstyle": "->", "color": PALETTE["sin"], "lw": 1.8},
             fontsize=9.5,
             fontweight="bold",
             color=PALETTE["sin"],
             bbox={"boxstyle": "round,pad=0.3", "facecolor": "#FFF7ED", "edgecolor": PALETTE["sin"]},
         )
+        ax_top.set_ylim(-2.8, 3.85)
         n_sig = int(mv["significant"].sum())
         ax_top.set_ylabel("Estimated slope (pts / hr)")
         ax_top.set_title(
@@ -756,13 +802,13 @@ def plot_the_cliff(p_a: float, p_b: float) -> Figure:
 
         ax.annotate(
             "",
-            xy=(p_b, 0.42),
-            xytext=(p_a, 0.42),
+            xy=(p_b, 0.47),
+            xytext=(p_a, 0.47),
             arrowprops={"arrowstyle": "<->", "color": PALETTE["noir"], "lw": 2.0},
         )
         ax.text(
             0.05,
-            0.35,
+            0.34,
             f"Delta p = {abs(p_b - p_a):.3f}",
             ha="center",
             fontweight="bold",

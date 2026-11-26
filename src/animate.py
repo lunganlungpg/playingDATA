@@ -180,10 +180,20 @@ def animate_slot_machine(res: BuffetResult) -> FuncAnimation:
 
         if m <= frame < m + 6:
             best_i = int(np.argmin(pvals))
+            pulse = 12 + 3 * ((frame - m) % 2)
+            ax.plot(best_i, float(pvals[best_i]), marker="*", ms=pulse, color=PALETTE["highlight"])
             title.set_text(f"Jackpot! {names[best_i]} hit {format_p(res.best_p)}!")
             stamp(ax, "SIGNIFICANT!!", kind="sin", xy=(0.74, 0.80))
         elif frame >= m + 6:
-            ax.plot(x, np.sort(pvals), linestyle=":", color=PALETTE["redemption"], linewidth=2.0)
+            prog = min(1.0, (frame - (m + 6) + 1) / 6.0)
+            k_line = max(2, int(round(prog * m)))
+            ax.plot(
+                x[:k_line],
+                np.sort(pvals)[:k_line],
+                linestyle=":",
+                color=PALETTE["redemption"],
+                linewidth=2.2,
+            )
             title.set_text(
                 f"Benjamini-Hochberg steps in: {format_p(res.best_p)} -> q = {q_best:.2f}"
             )
@@ -221,19 +231,15 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
         i_win, j_win = j_win, i_win
 
     rng = np.random.default_rng(17)
-    scan_pairs = [
-        (int(a), int(b))
-        for a, b in zip(rng.integers(0, k - 1, 14), rng.integers(1, k, 14), strict=True)
-        if a < b
-    ][:10]
+    all_upper = [(r, c) for r in range(k) for c in range(r + 1, k)]
+    pick_idx = rng.choice(len(all_upper), size=14, replace=False)
+    scan_pairs = [all_upper[int(idx)] for idx in pick_idx]
 
     fig, (ax_hm, ax_bar) = plt.subplots(
         1, 2, figsize=(8.0, 4.5), dpi=100, gridspec_kw={"width_ratios": [1.3, 1.0]}
     )
-    masked = np.tril(np.full_like(corr, np.nan))
     upper = np.triu(corr, k=1)
     upper[np.tril_indices(k)] = np.nan
-    _ = masked
     ax_hm.imshow(upper, cmap="coolwarm", vmin=-0.35, vmax=0.35, aspect="auto")
     ax_hm.set_title("Fishing 435 correlations")
     ax_hm.set_xlabel("Survey variable index")
@@ -265,9 +271,15 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
                 edgecolors=PALETTE["spotlight"],
                 lw=2.5,
             )
-            ax_bar.text(0.5, 0.5, "Scanning pairs...", transform=ax_bar.transAxes, ha="center")
-            ax_bar.set_title("Wait for the winner...")
+            ax_bar.bar(
+                ["Scanned\npair"],
+                [float(corr[ri, cj])],
+                color=PALETTE["null"],
+                width=0.42,
+            )
+            ax_bar.set_title(f"Scanning pair {frame + 1}/{len(scan_pairs)}: r={corr[ri, cj]:.2f}")
         elif frame < len(scan_pairs) + 7:
+            prog = (frame - len(scan_pairs) + 1) / 7.0
             ax_hm.scatter(
                 [j_win],
                 [i_win],
@@ -278,13 +290,14 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
             )
             ax_bar.bar(
                 ["Explore\n(half A)"],
-                [hold.explore_r],
+                [hold.explore_r * prog],
                 color=PALETTE["sin"],
                 width=0.45,
             )
             ax_bar.set_title(f"Winner in A: r = {hold.explore_r:.2f}")
             stamp(ax_bar, "HARKED!", kind="sin", xy=(0.68, 0.80))
         else:
+            prog = (frame - len(scan_pairs) - 6) / 7.0
             ax_hm.scatter(
                 [j_win],
                 [i_win],
@@ -295,7 +308,7 @@ def animate_fishing_expedition(df: pd.DataFrame, res: HarkResult) -> FuncAnimati
             )
             ax_bar.bar(
                 ["Explore\n(half A)", "Confirm\n(half B)"],
-                [hold.explore_r, hold.confirm_r],
+                [hold.explore_r, hold.confirm_r * prog],
                 color=[PALETTE["sin"], PALETTE["redemption"]],
                 width=0.45,
             )
@@ -352,6 +365,7 @@ def animate_disappearing_act(df: pd.DataFrame, path: DeletionPath) -> FuncAnimat
 
         if frame < n_steps * frames_per_step:
             step_idx = min(n_steps - 1, frame // frames_per_step)
+            sub_frac = (frame % frames_per_step + 1) / frames_per_step
             dropped_ids = set(steps.loc[1:step_idx, "removed_id"].dropna().tolist())
             keep_now = np.array([pid not in dropped_ids for pid in ids], dtype=bool)
             ax.scatter(
@@ -369,21 +383,24 @@ def animate_disappearing_act(df: pd.DataFrame, path: DeletionPath) -> FuncAnimat
                     facecolors="none",
                     edgecolors=PALETTE["sin"],
                     linestyles="dashed",
-                    s=85,
+                    s=70 + 35 * sub_frac,
                     linewidth=1.8,
                     label="Deleted",
                 )
             slope_now = float(steps.loc[step_idx, "slope"])
+            prev_slope = float(steps.loc[max(0, step_idx - 1), "slope"])
+            blend_slope = prev_slope + (slope_now - prev_slope) * sub_frac
             p_now = float(steps.loc[step_idx, "p_value"])
-            intercept_now = float(y[keep_now].mean() - slope_now * x[keep_now].mean())
+            intercept_now = float(y[keep_now].mean() - blend_slope * x[keep_now].mean())
             col_line = PALETTE["sin"] if p_now < ALPHA else PALETTE["null"]
-            ax.plot(x_grid, intercept_now + slope_now * x_grid, color=col_line, lw=2.4)
+            ax.plot(x_grid, intercept_now + blend_slope * x_grid, color=col_line, lw=2.4)
             excuse = str(steps.loc[step_idx, "excuse"])
             ax.set_title(f"Step {step_idx}: {format_p(p_now)} | Excuse: {excuse}")
             if p_now < ALPHA:
                 stamp(ax, "CONFESSED!", kind="sin", xy=(0.76, 0.82))
         else:
-            ax.scatter(x, y, color=PALETTE["null"], s=45, alpha=0.85)
+            frac_end = (frame - n_steps * frames_per_step + 1) / 8.0
+            ax.scatter(x, y, color=PALETTE["null"], s=45, alpha=0.35 + 0.55 * frac_end)
             ax.plot(
                 x_grid,
                 huber_intercept + huber_slope * x_grid,
