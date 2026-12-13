@@ -11,8 +11,10 @@ jobs:
     name: Reproducible (${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        # constraints.txt pins numpy 2.5 / scipy 1.18, which need Python >= 3.12
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

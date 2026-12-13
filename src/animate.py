@@ -61,9 +61,10 @@ def show_in_notebook(anim: FuncAnimation) -> object:
     from IPython.display import HTML
 
     mpl.rcParams["animation.embed_limit"] = 50.0
-    # Render inline notebook preview at 64 dpi so each cell output stays well under 1 MB
-    # while save_gif() continues exporting full 800x450 assets.
-    anim._fig.set_dpi(64)
+    # Inline previews render at 56 dpi so each cell output stays under the 1 MB budget
+    # (Matplotlib 3.11 PNG frames run ~15% larger than 3.8's); save_gif() still
+    # exports full 800x450 assets.
+    anim._fig.set_dpi(56)
     html_str = anim.to_jshtml()
     plt.close(anim._fig)
     return HTML(html_str)
